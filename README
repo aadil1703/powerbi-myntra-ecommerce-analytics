@@ -14,16 +14,6 @@ An end-to-end interactive Business Intelligence solution built in **Microsoft Po
 
 ---
 
-## 📸 Dashboard Preview
-
-### 1. Sales Overview
-![Sales Overview Dashboard](assets/sales-overview.png)
-
-### 2. Product Analysis
-![Product Analysis Dashboard](assets/product-analysis.png)
-
----
-
 ## 📌 Project Overview
 
 This project transforms over **180,000+ e-commerce order records** and **₹1.19 billion** in gross revenue into an executive-ready, two-page analytical report. Built on a **Star Schema** data model, the dashboard enables business stakeholders to track monthly revenue velocity, compare brand and category performance, monitor return patterns, and optimize inventory across clothing sizes and Indian city tiers.
