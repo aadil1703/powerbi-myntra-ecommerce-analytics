@@ -1,0 +1,80 @@
+# 🛍️ Myntra Sales & Product Analysis — Power BI Dashboard
+
+![Power BI](https://shields.io)
+![DAX](https://shields.io)
+![Status](https://shields.io)
+
+An end-to-end interactive Business Intelligence solution built in **Microsoft Power BI** to analyze e-commerce sales performance, product catalog depth, customer ratings, and inventory distribution for **Myntra**.
+
+---
+
+## 🎥 Video Walkthrough & Live Demo
+
+> **Want a quick guided tour of the dashboard, data model, and insights?**  
+> 👉 **[Watch the Full Project Video Walkthrough on Google Drive](https://drive.google.com/file/d/1NK7uGkqCIm8iIux72Vm0kW69g_X51097/view?usp=sharing)**
+
+*(Covers the Star Schema architecture, interactive slicers, KPIs, custom tooltips, and key analytical findings.)*
+
+---
+
+## 📸 Dashboard Preview
+
+### 1. Sales Overview
+![Sales Overview Dashboard](assets/sales-overview.png)
+
+### 2. Product Analysis
+![Product Analysis Dashboard](assets/product-analysis.png)
+
+---
+
+## 📌 Project Overview
+
+This project transforms over **180,000+ e-commerce order records** and **₹1.19 billion** in gross revenue into an executive-ready, two-page analytical report. Built on a **Star Schema** data model, the dashboard enables business stakeholders to track monthly revenue velocity, compare brand and category performance, monitor return patterns, and optimize inventory across clothing sizes and Indian city tiers.
+
+---
+
+## 🗂️ Data Model & Star Schema Architecture
+
+The data model is structured around **2 Fact Tables** and **3 Dimension Tables** connected via clean one-to-many (`1:*`) relationships:
+
+| Table Name | Type | Description & Key Role |
+| :--- | :--- | :--- |
+| **`FactOrders`** | **Primary Fact Table** | Core transaction table containing **180,000+ rows** of order-level data, including revenue, quantity sold, order status (`Delivered`, `Shipped`, `Returned`, `Cancelled`), and foreign keys. |
+| **`FactInventory`** | **Fact Table** | Tracks **2M+ stock units** across product SKUs and apparel sizes (`XS`, `S`, `M`, `L`, `XL`). |
+| **`DimProduct`** | **Dimension Table** | Stores product metadata (`3K+` SKUs) across `13` categories and `10` major brands, along with customer ratings and review counts. |
+| **`DimCity`** | **Dimension Table** | Maps geographic sales locations across India segmented into **Tier 1**, **Tier 2**, and **Tier 3** markets. |
+| **`DimDate`** | **Dimension Table** | Dedicated calendar table supporting time-series analysis from `2023-01` to `2025-10`. |
+
+---
+
+## 📊 Key Visuals & Analytical Highlights
+
+### 🔹 Page 1: Sales Overview
+* **Executive KPIs:** Total Revenue (`₹1.19bn`), Total Orders (`180K`), Total Quantity Sold (`450K`), and Average Order Value (`₹6.61K`).
+* **Monthly Revenue Trend:** Tracks consistent monthly revenue generation (~₹40M–₹44M/month) across 2023–2025.
+* **Sales by Category:** Identifies top revenue drivers led by **Kids Wear (`₹158M`)**, **School Shoes (`₹142M`)**, and **Face Wash (`₹106M`)**.
+* **Order Status Breakdown:** Balanced fulfillment tracking across *Delivered*, *Shipped*, *Returned*, and *Cancelled* orders.
+* **Sales by City Tier:** Interactive map visualizing regional demand across Tier 1, Tier 2, and Tier 3 cities in India.
+* **Order by Brand:** Ranks top brands by order volume, led by **Nike (`19.6K`)**, **HRX (`18.9K`)**, and **H&M (`18.8K`)**.
+
+### 🔹 Page 2: Product Analysis
+* **Catalog KPIs:** Total Products (`3K`), Total Brands (`10`), Average Rating (`4.10`), and Total Stock Units (`2M`).
+* **Product Distribution & Custom Tooltips:** Breaks down SKU count by category with custom report-page hover tooltips.
+* **Customer Engagement & Satisfaction:** Highlights **Average Rating by Category**, **Top 10 Most Reviewed Products** (up to `67K` reviews), and **Top 10 Highest-Rated Products**.
+* **Stock Unit by Size:** Reveals inventory concentration in **Medium (`0.50M`)**, **Large (`0.38M`)**, and **Small (`0.37M`)** sizes.
+* **Returned Orders by Category:** Pinpoints return hotspots among the `647` returned items, led by **Kids Wear (`24.73%`)** and **Heels (`21.64%`)**.
+
+---
+
+## 🛠️ Technical Implementation
+
+* **Data Modeling:** Established a Star Schema linking `DimDate`, `DimProduct`, and `DimCity` to `FactOrders` and `FactInventory` for fast filter propagation.
+* **DAX Measures & Calculated Columns:**
+  * Engineered explicit DAX measures for `Total Revenue`, `Total Orders`, `Total Quantity Sold`, `Average Order Value (AOV)`, `Total Stock Units`, `Average Rating`, and `Returned Orders`.
+  * Built calculated columns for formatted `Year-Month` axes, city tier classifications, and dynamic KPI cards.
+* **Interactive UX Design:**
+  * Designed a cohesive custom Myntra-inspired layout with rounded containers, custom KPI icons, and high-contrast visual hierarchy.
+  * Configured **Page Navigation buttons** on the left sidebar for seamless switching between views.
+  * Implemented **Custom Report Page Tooltips** and multi-select **Brands**, **Category**, and **City Tier** slicers.
+
+---
